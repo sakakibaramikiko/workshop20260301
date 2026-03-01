@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>こくほナビ｜やさしい国保あんない</title>
+    <meta name="description" content="国民健康保険の保険料を、年度と支払いの順番から図で整理する学習用サイトです。" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="head">
+            <div class="brand" aria-label="サイト名">
+                <div class="name">こくほナビ</div>
+                <div class="sub">やさしい国保あんない</div>
+            </div>
+
+            <!-- 文字サイズ・音声読み上げ -->
+            <div class="tools" aria-label="表示設定">
+                <div class="chip" aria-label="文字サイズ">
+                    文字
+                    <button type="button" id="btn-size-small" aria-label="文字を小さく">A-</button>
+                    <button type="button" id="btn-size-normal" aria-label="文字を標準に">A</button>
+                    <button type="button" id="btn-size-large" aria-label="文字を大きく">A+</button>
+                </div>
+                <div class="chip" aria-label="音声ガイド">
+                    🔊 音声
+                    <button type="button" id="btn-tts-toggle" aria-label="音声ガイドを再生">再生</button>
+                </div>
+                <div class="chip" aria-label="言語（将来対応）">
+                    🌐 JP
+                    <button type="button" aria-label="言語を切り替え（未実装）" disabled>切替</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <main>
+            <!-- TOP（案内） -->
+            <section class="hero" id="top-section" aria-label="トップ案内">
+                <h1>こくほナビ</h1>
+                <p>保険料の「年度」と「支払いの順番」を図で整理します。</p>
+                <p>保険料は、<br><strong>「いまの収入」ではなく、「前年の所得」</strong>で決まります。</p>
+                <div style="margin-top:16px;">
+                    <a class="cta" href="#sec-mechanism" aria-label="保険料のしくみを見る">保険料のしくみを見る <span
+                            aria-hidden="true">→</span></a>
+                </div>
+
+                <h2 style="font-size:1.1rem; margin-top:24px;">よくある疑問</h2>
+                <div class="grid" aria-label="入口メニュー">
+                    <a class="card" href="#sec-mechanism" aria-label="保険料はどう決まる？">
+                        <div>
+                            <span>保険料はどう決まる？</span><br />
+                            <small>年度と算定の考え方</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">→</div>
+                    </a>
+
+                    <a class="card" href="#sec-mechanism" aria-label="なぜ金額が変わった？">
+                        <div>
+                            <span>なぜ金額が変わった？</span><br />
+                            <small>対象年度を確認</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">→</div>
+                    </a>
+
+                    <a class="card" href="#sec-payment" aria-label="いつ払う？">
+                        <div>
+                            <span>いつ払う？</span><br />
+                            <small>1期〜9期の納付期限</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">→</div>
+                    </a>
+
+                    <a class="card" href="#sec-pension" aria-label="年金から引かれている？">
+                        <div>
+                            <span>年金から引かれている？</span><br />
+                            <small>特別徴収</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">→</div>
+                    </a>
+
+                    <a class="card" href="#sec-reduction" aria-label="減免はある？">
+                        <div>
+                            <span>減免はある？</span><br />
+                            <small>会社都合／所得減少</small>
+                        </div>
+                        <div class="arrow" aria-hidden="true">→</div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ① 保険料のしくみ -->
+            <section class="section" id="sec-mechanism" aria-label="保険料のしくみ">
+                <h2>① 保険料のしくみ</h2>
+
+                <div style="margin-bottom: 24px;">
+                    <h3 style="font-size:1.1rem;">1-1 対象年度とは</h3>
+                    <p>保険料は、4月から翌年3月までを「1年度」として計算します。<br>
+                        算定の基準になるのは<strong>前年所得（1月〜12月）</strong>です。</p>
+                    <div
+                        style="background:var(--card); padding:10px; border-radius:8px; border:1px solid var(--line); margin-bottom:12px;">
+                        <p style="margin:0;">
+                            例：<br><strong>R8年度（R8.4月〜R9.3月）</strong>の保険料は、<strong>前年（R7.1月〜12月）</strong>の所得で算定します。</p>
+                    </div>
+                    <p style="color:#b91c1c; font-weight:bold;">重要：</p>
+                    <p>退職した年の収入は、翌年度の保険料に反映されます。</p>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <h3 style="font-size:1.1rem;">1-2 期別納付のしくみ</h3>
+                    <p>1年度分の保険料を、9回（1期〜9期）に分けて納付します。</p>
+                    <div class="svgbox" aria-label="SVG図">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540"
+                            role="img" aria-label="国保料の年度と期別納付期限の図">
+                            <defs>
+                                <style>
+                                    .jp {
+                                        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+                                    }
+
+                                    .title {
+                                        font-size: 26px;
+                                        font-weight: 700;
+                                        fill: #ffffff;
+                                    }
+
+                                    .month {
+                                        font-size: 18px;
+                                        font-weight: 700;
+                                        fill: #1f2937;
+                                    }
+
+                                    .period {
+                                        font-size: 20px;
+                                        font-weight: 800;
+                                        fill: #ffffff;
+                                    }
+
+                                    .due {
+                                        font-size: 22px;
+                                        font-weight: 800;
+                                        fill: #111827;
+                                    }
+
+                                    .note {
+                                        font-size: 20px;
+                                        font-weight: 600;
+                                        fill: #111827;
+                                    }
+
+                                    .small {
+                                        font-size: 16px;
+                                        fill: #374151;
+                                    }
+
+                                    .stroke {
+                                        stroke: #0f172a;
+                                        stroke-opacity: 0.15;
+                                        stroke-width: 1;
+                                    }
+                                </style>
+                            </defs>
+
+                            <rect width="1200" height="540" fill="#ffffff" />
+
+                            <!-- 上段：保険料の年度 -->
+                            <rect x="60" y="40" width="1080" height="70" rx="10" fill="#2f7d32" />
+                            <text x="85" y="85" class="jp title">保険料の年度</text>
+                            <text x="600" y="85" text-anchor="middle" class="jp title">今年度の保険料を支払う</text>
+
+                            <rect x="60" y="120" width="1080" height="60" rx="10" fill="#eef7ee" class="stroke" />
+
+                            <g class="jp month" text-anchor="middle">
+                                <text x="105" y="158">4月</text>
+                                <text x="195" y="158">5月</text>
+                                <text x="285" y="158">6月</text>
+                                <text x="375" y="158">7月</text>
+                                <text x="465" y="158">8月</text>
+                                <text x="555" y="158">9月</text>
+                                <text x="645" y="158">10月</text>
+                                <text x="735" y="158">11月</text>
+                                <text x="825" y="158">12月</text>
+                                <text x="915" y="158">1月</text>
+                                <text x="1005" y="158">2月</text>
+                                <text x="1095" y="158">3月</text>
+                            </g>
+
+                            <!-- 下段：期別 -->
+                            <rect x="60" y="230" width="1080" height="170" rx="14" fill="#ffffff" class="stroke" />
+
+                            <g class="jp" text-anchor="middle">
+                                <!-- 1期 -->
+                                <rect x="60" y="230" width="120" height="70" rx="12" fill="#2563eb" />
+                                <text x="120" y="275" class="period">1期</text>
+                                <rect x="60" y="300" width="120" height="100" rx="12" fill="#eff6ff" />
+                                <text x="120" y="360" class="due">7月末</text>
+
+                                <!-- 2期 -->
+                                <rect x="180" y="230" width="120" height="70" rx="12" fill="#f59e0b" />
+                                <text x="240" y="275" class="period">2期</text>
+                                <rect x="180" y="300" width="120" height="100" rx="12" fill="#fffbeb" />
+                                <text x="240" y="360" class="due">8月末</text>
+
+                                <!-- 3期 -->
+                                <rect x="300" y="230" width="120" height="70" rx="12" fill="#f97316" />
+                                <text x="360" y="275" class="period">3期</text>
+                                <rect x="300" y="300" width="120" height="100" rx="12" fill="#fff7ed" />
+                                <text x="360" y="360" class="due">9月末</text>
+
+                                <!-- 4期 -->
+                                <rect x="420" y="230" width="120" height="70" rx="12" fill="#ef4444" />
+                                <text x="480" y="275" class="period">4期</text>
+                                <rect x="420" y="300" width="120" height="100" rx="12" fill="#fef2f2" />
+                                <text x="480" y="360" class="due">10月末</text>
+
+                                <!-- 5期 -->
+                                <rect x="540" y="230" width="120" height="70" rx="12" fill="#7c3aed" />
+                                <text x="600" y="275" class="period">5期</text>
+                                <rect x="540" y="300" width="120" height="100" rx="12" fill="#f5f3ff" />
+                                <text x="600" y="360" class="due">11月末</text>
+
+                                <!-- 6期 -->
+                                <rect x="660" y="230" width="120" height="70" rx="12" fill="#0ea5e9" />
+                                <text x="720" y="275" class="period">6期</text>
+                                <rect x="660" y="300" width="120" height="100" rx="12" fill="#ecfeff" />
+                                <text x="720" y="360" class="due">12月末</text>
+
+                                <!-- 7期 -->
+                                <rect x="780" y="230" width="120" height="70" rx="12" fill="#0891b2" />
+                                <text x="840" y="275" class="period">7期</text>
+                                <rect x="780" y="300" width="120" height="100" rx="12" fill="#e6fffb" />
+                                <text x="840" y="360" class="due">1月末</text>
+
+                                <!-- 8期 -->
+                                <rect x="900" y="230" width="120" height="70" rx="12" fill="#ec4899" />
+                                <text x="960" y="275" class="period">8期</text>
+                                <rect x="900" y="300" width="120" height="100" rx="12" fill="#fdf2f8" />
+                                <text x="960" y="360" class="due">2月末</text>
+
+                                <!-- 9期 -->
+                                <rect x="1020" y="230" width="120" height="70" rx="12" fill="#ea580c" />
+                                <text x="1080" y="275" class="period">9期</text>
+                                <rect x="1020" y="300" width="120" height="100" rx="12" fill="#fff7ed" />
+                                <text x="1080" y="360" class="due">3月末</text>
+                            </g>
+
+                            <text x="600" y="445" text-anchor="middle" class="jp note">
+                                例：R8年度は、R8.4月ーR9.3月の保険料は、前年所得（R7.1月ー12月）で算定します。
+                            </text>
+
+                            <text x="600" y="485" text-anchor="middle" class="jp small">
+                                ※納付期限が金融機関の休日の場合は、翌営業日になります。
+                            </text>
+                        </svg>
+                    </div>
+
+                    <p style="color:#b91c1c; font-weight:bold; margin-top:16px;">大切なポイント：</p>
+                    <p>7月に払うのは「7月分」ではなく、1年度分を分割した最初の支払いです。<br>
+                        1期あたり、およそ1.3か月分の目安となります。</p>
+                </div>
+
+                <div>
+                    <h3 style="font-size:1.1rem;">1-3 退職した場合</h3>
+                    <p><strong>保険料は前年所得で計算されるため</strong>、退職直後は「高い」と感じやすくなります。<br>
+                        まずは先の「対象年度」の図を確認してください。</p>
+                </div>
+
+                <div class="back-link">
+                    <a href="#top-section">↑ 案内へ戻る</a>
+                </div>
+            </section>
+
+            <!-- ② 支払い方法 -->
+            <section class="section" id="sec-payment" aria-label="普通徴収">
+                <h2>② 支払い方法（普通徴収）</h2>
+                <p>納付書や口座振替で、期別（1期〜9期）または一括で支払います。</p>
+                <div class="back-link">
+                    <a href="#top-section">↑ 案内へ戻る</a>
+                </div>
+            </section>
+
+            <section class="section" id="sec-pension" aria-label="特別徴収">
+                <h2>② 支払い方法（特別徴収・年金天引き）</h2>
+                <p>下記の条件を<strong>すべて満たす</strong>場合、年金から自動で天引き（年6回）されます。</p>
+
+                <ul style="padding-left: 20px;">
+                    <li>世帯主が国保加入者</li>
+                    <li>世帯内の加入者全員が65歳以上75歳未満</li>
+                    <li>世帯主の年金が年額18万円以上</li>
+                    <li>1回の天引き額が、支給される年金額の1/2以下</li>
+                </ul>
+
+                <p><strong>仮徴収（4月・6月）</strong>：前年度2月と同額<br>
+                    <strong>本徴収（8月以降）</strong>：7月に決定した新年度額で再計算
+                </p>
+                <div class="back-link">
+                    <a href="#top-section">↑ 案内へ戻る</a>
+                </div>
+            </section>
+
+            <!-- ③ 減免制度 -->
+            <section class="section" id="sec-reduction" aria-label="減免制度">
+                <h2>③ 減免制度</h2>
+                <p>事情により負担が難しい場合、申請すれば減免されることがあります。</p>
+
+                <ul style="padding-left: 20px;">
+                    <li><strong>会社都合退職</strong>：雇用保険受給資格者証の離職理由コードが該当する場合</li>
+                    <li><strong>所得減少</strong>：支払う年の所得が、算定基礎年の半分以下になった場合</li>
+                </ul>
+
+                <p style="font-weight:bold;">詳しくは窓口へご相談ください。</p>
+                <div class="back-link">
+                    <a href="#top-section">↑ 案内へ戻る</a>
+                </div>
+            </section>
+
+            <!-- ④ よくある疑問 -->
+            <section class="section" id="sec-faq" aria-label="よくある疑問">
+                <h2>④ よくある疑問</h2>
+                <dl>
+                    <dt style="font-weight:bold;">Q. 退職したのに保険料が高いのはなぜ？</dt>
+                    <dd style="margin:0 0 12px 0;">→ 前年所得で計算されるためです。</dd>
+
+                    <dt style="font-weight:bold;">Q. 7月に払うのは7月分ですか？</dt>
+                    <dd style="margin:0 0 12px 0;">→ いいえ。年度分を分割したものです。</dd>
+
+                    <dt style="font-weight:bold;">Q. 4月と6月の年金天引き額が同じなのは？</dt>
+                    <dd style="margin:0 0 12px 0;">→ 仮徴収のためです。</dd>
+
+                    <dt style="font-weight:bold;">Q. 減免は自動で適用されますか？</dt>
+                    <dd style="margin:0 0 12px 0;">→ ご自身での申請が必要です。</dd>
+                </dl>
+                <div class="back-link">
+                    <a href="#top-section">↑ 案内へ戻る</a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 画面右下に固定で配置する「戻る」ボタン -->
+    <a href="#top-section" id="floating-back-btn" class="floating-back-btn" aria-label="ページの一番上に戻る">
+        ↑<br>トップ
+    </a>
+
+    <footer>
+        このサイトは個人の学習・勉強のために作成したものです。
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
